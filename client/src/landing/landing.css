@@ -717,13 +717,20 @@ a {
 }
 
 .dj__face {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  /* The photocopy treatment the host portraits get (MJ-05): grey, hard, and
-     a touch brighter so the mid-tones blow out the way toner does. */
-  filter: grayscale(1) contrast(1.45) brightness(1.06);
+  /* A thin bone outline, so the black turtleneck and hair read against the ink
+     band. Four zero-blur shadows, one per side, trace the cut-out's edge. */
+  filter:
+    drop-shadow(2px 0 0 var(--bone))
+    drop-shadow(-2px 0 0 var(--bone))
+    drop-shadow(0 2px 0 var(--bone))
+    drop-shadow(0 -2px 0 var(--bone));
+  /* The photo is cut off at the bottom; fade it there so the outline does not
+     draw a hard line across the chest. Mask applies after the filter. */
+  mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  user-select: none;
 }
 
 .dj__words {

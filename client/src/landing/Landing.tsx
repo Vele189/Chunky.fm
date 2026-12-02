@@ -6,6 +6,7 @@ import lamp from '../assets/poster/stickers/lamp.webp'
 import mic from '../assets/poster/stickers/mic.webp'
 import record from '../assets/poster/stickers/record.webp'
 import star from '../assets/poster/stickers/star.webp'
+import hostPortrait from '../assets/poster/host-portrait.webp'
 import { PODCAST_PATH } from '../lib/episodes.js'
 import type { ScheduledSession } from '../lib/protocol.js'
 import { stationUrl } from '../lib/routes.js'
@@ -445,9 +446,8 @@ function Asked() {
 /**
  * Who is on the decks, in his own words.
  *
- * The portrait is MJ-05, the photocopied host picture, in the same slot as the
- * rest of the poster's pictures. The CSS adds the same grey, hard contrast the
- * photo it replaced had, so the band prints like the others.
+ * The portrait is the host's LinkedIn photo, cut out on a transparent
+ * background.
  */
 const DJ = [
   'Hi, I’m Ndamulelo.',
@@ -464,7 +464,16 @@ function Dj() {
     <section className="band band--ink dj" id="dj">
       <h2 className="display dj__title">The DJ</h2>
       <div className="dj__row">
-        <Slot asset={ASSETS.host} className="dj__face" />
+        <img
+          className="dj__face"
+          src={hostPortrait}
+          alt="Ndamulelo, the Chunky.FM host"
+          width={800}
+          height={836}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
         <div className="dj__words">
           {DJ.map((line, index) => (
             // Position is the identity: the lines of one statement, in order.
